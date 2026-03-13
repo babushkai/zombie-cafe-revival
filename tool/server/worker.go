@@ -4,8 +4,10 @@ import (
 	"bytes"
 	"fmt"
 	"io"
+	"math/rand"
 	"net/http"
 	"server/endpoints"
+	"time"
 
 	"github.com/syumai/workers"
 	"github.com/syumai/workers/cloudflare"
@@ -15,6 +17,11 @@ const kvNamespace = "zombie_cafe_revival_saves"
 
 type CloudflareKVStorage struct {
 	namespace *cloudflare.KVNamespace
+}
+
+func (kv CloudflareKVStorage) ShouldThrottle() bool {
+	rnd := rand.New(rand.NewSource(time.Now().UnixNano()))
+	return rnd.Float32() < 0.9
 }
 
 func (kv CloudflareKVStorage) GetFile(id string) ([]byte, error) {
