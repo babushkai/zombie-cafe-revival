@@ -10,3 +10,7 @@ build:
 .PHONY: deploy
 deploy:
 	wrangler deploy
+
+.PHONY: local-server
+local-server:
+	go run ./cmd/localdev/

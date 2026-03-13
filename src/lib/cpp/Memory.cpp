@@ -42,7 +42,7 @@ namespace Memory {
         for(int i = 0; i < length; i += 1) {
             char byte = i % 2 == 0 ? 0x00 : 0xBf;
             LOGI("Filling nop: %x", (int)byte);
-            *(char*)(((int)buf) + i) = byte;
+            *(char*)((uintptr_t)buf + i) = byte;
         }   
 
         LOGI("Created nop: %x", *(int*)buf);
